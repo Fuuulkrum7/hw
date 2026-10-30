@@ -1,3 +1,4 @@
+#ifdef NVDLA_SDP_EW_ENABLE
 // ================================================================
 // NVDLA Open Source Project
 // 
@@ -81,4 +82,4 @@ assign  cvt_out_pvld = cvt_out_pvld_0;
 
 endmodule // NV_NVDLA_SDP_HLS_Y_cvt_top
 
-
+#endif

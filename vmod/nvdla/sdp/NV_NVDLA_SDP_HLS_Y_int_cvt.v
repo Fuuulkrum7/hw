@@ -1,3 +1,4 @@
+#ifdef NVDLA_SDP_EW_ENABLE
 // ================================================================
 // NVDLA Open Source Project
 // 
@@ -749,5 +750,5 @@ wire p3_assert_clk = nvdla_core_clk;
 `endif
 endmodule // NV_NVDLA_SDP_HLS_Y_INT_CVT_pipe_p3
 
-
+#endif
 

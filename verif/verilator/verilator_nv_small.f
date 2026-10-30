@@ -1,21 +1,41 @@
 -I../../outdir/nv_small/vmod/nvdla/bdma
+-y ../../outdir/nv_small/vmod/nvdla/bdma
 -I../../outdir/nv_small/vmod/nvdla/cacc
+-y ../../outdir/nv_small/vmod/nvdla/cacc
 -I../../outdir/nv_small/vmod/nvdla/car
+-y ../../outdir/nv_small/vmod/nvdla/car
 -I../../outdir/nv_small/vmod/nvdla/cbuf
+-y ../../outdir/nv_small/vmod/nvdla/cbuf
 -I../../outdir/nv_small/vmod/nvdla/cdma
+-y ../../outdir/nv_small/vmod/nvdla/cdma
 -I../../outdir/nv_small/vmod/nvdla/cdp
+-y ../../outdir/nv_small/vmod/nvdla/cdp
 -I../../outdir/nv_small/vmod/nvdla/cmac
+-y ../../outdir/nv_small/vmod/nvdla/cmac
 -I../../outdir/nv_small/vmod/nvdla/csc
+-y ../../outdir/nv_small/vmod/nvdla/csc
 -I../../outdir/nv_small/vmod/nvdla/glb
+-y ../../outdir/nv_small/vmod/nvdla/glb
 -I../../outdir/nv_small/vmod/nvdla/nocif
+-y ../../outdir/nv_small/vmod/nvdla/nocif
 -I../../outdir/nv_small/vmod/nvdla/pdp
+-y ../../outdir/nv_small/vmod/nvdla/pdp
 -I../../outdir/nv_small/vmod/nvdla/retiming
+-y ../../outdir/nv_small/vmod/nvdla/retiming
 -I../../outdir/nv_small/vmod/nvdla/rubik
+-y ../../outdir/nv_small/vmod/nvdla/rubik
 -I../../outdir/nv_small/vmod/nvdla/sdp
+-y ../../outdir/nv_small/vmod/nvdla/sdp
 -I../../outdir/nv_small/vmod/nvdla/top
+-y ../../outdir/nv_small/vmod/nvdla/top
 -I../../outdir/nv_small/vmod/nvdla/csb_master
+-y ../../outdir/nv_small/vmod/nvdla/csb_master
 -I../../outdir/nv_small/vmod/nvdla/cfgrom
+-y ../../outdir/nv_small/vmod/nvdla/cfgrom
+-I../../outdir/nv_small/vmod/nvdla/apb2csb
+-y ../../outdir/nv_small/vmod/nvdla/apb2csb
 -I../../outdir/nv_small/vmod/rams/synth
+-y ../../outdir/nv_small/vmod/rams/synth
 -I../../outdir/nv_small/vmod/vlibs
 -I../../outdir/nv_small/vmod/include
 -v ../../outdir/nv_small/vmod/vlibs/RANDFUNC.vlib
@@ -70,7 +90,6 @@
 -DNO_PLI
 -DDESIGNWARE_NOEXIST
 -DSYNTHESIS
--Wno-moddup
 -Wno-fatal
 --top-module NV_nvdla
 ../../outdir/nv_small/vmod/nvdla/top/NV_nvdla.v

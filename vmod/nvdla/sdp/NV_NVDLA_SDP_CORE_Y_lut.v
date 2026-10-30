@@ -1,3 +1,4 @@
+#ifdef NVDLA_SDP_EW_ENABLE
 // ================================================================
 // NVDLA Open Source Project
 // 
@@ -24642,5 +24643,7 @@ endmodule // vmw_NV_NVDLA_SDP_CORE_Y_LUT_cmd_flopram_rwsa_2x70
 
 
 
+
+#endif
 
 #endif

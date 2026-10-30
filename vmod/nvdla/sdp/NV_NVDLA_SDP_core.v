@@ -451,10 +451,14 @@ wire           ew_data_in_pvld;
 wire   [EW_DIN_DW-1:0] ew_data_in_pd;
 wire           flop_ew_data_in_prdy;
 wire           flop_ew_data_in_pvld;
+ #ifdef NVDLA_SDP_EW_ENABLE
 wire   [EW_IN_DW-1:0] flop_ew_data_in_pd;
+#endif
 wire           ew_data_out_prdy;
 wire           ew_data_out_pvld;
+#ifdef NVDLA_SDP_EW_ENABLE
 wire   [EW_OUT_DW-1:0] ew_data_out_pd;
+#endif
 wire           flop_ew_data_out_prdy;
 wire           flop_ew_data_out_pvld;
 wire   [EW_DOUT_DW-1:0] flop_ew_data_out_pd;
@@ -1401,5 +1405,3 @@ output         sdp2pdp_valid;
 
 
 endmodule // NV_NVDLA_SDP_CORE_pipe_p11
-
-

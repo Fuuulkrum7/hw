@@ -1,3 +1,4 @@
+#ifdef NVDLA_SDP_EW_ENABLE
 // ================================================================
 // NVDLA Open Source Project
 // 
@@ -473,3 +474,4 @@ assign ew_data_out_pd   = core_out_pd;
 
 endmodule // NV_NVDLA_SDP_CORE_y
 
+#endif

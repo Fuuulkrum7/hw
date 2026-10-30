@@ -1,3 +1,4 @@
+#ifdef NVDLA_SDP_EW_ENABLE
 // ================================================================
 // NVDLA Open Source Project
 // 
@@ -122,4 +123,4 @@ assign  chn_inp_out_pvld = chn_inp_out_pvld0;
 
 endmodule // NV_NVDLA_SDP_HLS_Y_inp_top
 
-
+#endif
