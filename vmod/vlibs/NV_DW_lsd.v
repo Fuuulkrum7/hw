@@ -19,19 +19,23 @@ module NV_DW_lsd (a, dec, enc);
 //get the encoded output: the number of sign bits.
 function [enc_width-1:0] DWF_lsd_enc (input  [a_width-1:0] A);
   reg [enc_width-1:0] temp_enc;
-  reg [enc_width-1:0] i;
+  integer i;
   reg done;
   begin 
   done =0;
   temp_enc = a_width-1; 
-  for (i=a_width-2; done==0; i=i-1) begin
-    if (A[i+1] != A[i]) begin
-      temp_enc = a_width - i -2;
-      done =1;
-    end
-    else if(i==0) begin
-        temp_enc = a_width-1;
+  // Keep the iteration bound independent of A for synthesis unrolling.
+  // done preserves the first sign transition while the bounded scan finishes.
+  for (i=a_width-2; i>=0; i=i-1) begin
+    if (!done) begin
+      if (A[i+1] != A[i]) begin
+        temp_enc = a_width - i -2;
         done =1;
+      end
+      else if(i==0) begin
+          temp_enc = a_width-1;
+          done =1;
+      end
     end
   end
   DWF_lsd_enc = temp_enc;
