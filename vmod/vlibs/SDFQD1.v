@@ -22,6 +22,7 @@ input	 SE ;
 input	 CP ;
 output	 Q ;
 reg Q;
+wire sel;
 
 assign sel = SE ? SI : D;
 

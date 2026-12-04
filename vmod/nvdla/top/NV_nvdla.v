@@ -465,14 +465,6 @@ wire [CSC_ATOMK/2-1:0] sc2mac_wt_b_sel;
 #endif
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef NVDLA_SECONDARY_MEMIF_ENABLE
-   assign nvdla_core2cvsram_aw_awvalid = 1'b0;
-   assign nvdla_core2cvsram_w_wvalid = 1'b0;
-   assign nvdla_core2cvsram_w_wlast = 1'b0;
-   assign nvdla_core2cvsram_b_bready = 1'b1;
-   assign nvdla_core2cvsram_r_rready = 1'b1;
-#endif
-
 ////////////////////////////////////////////////////////////////////////
 //  NVDLA Partition O                                                 //
 ////////////////////////////////////////////////////////////////////////

@@ -8,6 +8,9 @@
 
 // File Name: NV_NVDLA_CDP_DP_bufferin.v
 
+// Match the instance selection in NV_NVDLA_CDP_dp.v: the three-beat
+// buffer cannot supply the normalization window when throughput is below 4.
+#if (NVDLA_CDP_THROUGHPUT >= 4)
 #include "NV_NVDLA_CDP_define.h"
 
 `include "simulate_x_tick.vh"
@@ -2331,4 +2334,5 @@ assign buf_dat_rdy = buffer_ready;
 
 endmodule // NV_NVDLA_CDP_DP_bufferin
 
+#endif
 

@@ -7,6 +7,9 @@ use strict;
 use warnings;
 use Getopt::Long;
 use FindBin qw($Bin);
+use File::Basename qw(dirname);
+use File::Temp;
+use Text::ParseWords qw(shellwords);
 
 my $file_in;
 my $file_out;
@@ -27,26 +30,39 @@ GetOptions (
 
 print STDERR "Processing $file_in into $file_out\n" if ($verbose) ;
 
-my $opt_inc = " ";
-foreach my $i (@includes) {
-    $opt_inc .= " -I $i";
+die "Both -i and -o are required\n" unless defined $file_in && defined $file_out;
+
+# Check both preprocessing stages, and publish the result only after success.
+# A failed cpp must not leave a truncated target that make considers up to date.
+my $escaped = File::Temp->new();
+open my $PRE, "-|", $^X, "$Bin/pre_vcp", "-i", $file_in
+    or die "Unable to start pre_vcp: $!";
+while (my $line = <$PRE>) {
+    print $escaped $line or die "Unable to write preprocessing input: $!";
 }
+close $PRE or die "pre_vcp failed for $file_in (status $?)\n";
+close $escaped or die "Unable to close preprocessing input: $!";
 
-my $command = "$Bin/pre_vcp -i $file_in | $cpp  -w -undef -nostdinc -P -C -imacros $imacros $opt_inc |";
-
-my $INFILE;
-die "Unable to process pipe $command" if (!open( $INFILE, "$command" )) ;
-
-open my $ofile_fh,">",$file_out or die "Can not open $file_out $!";
+# The old stdin pipeline resolved quoted includes from the current directory.
+my @command = (shellwords($cpp), "-w", "-undef", "-nostdinc", "-P", "-C", "-iquote", ".");
+push @command, "-imacros", $imacros if defined $imacros;
+push @command, map { ("-I", $_) } @includes;
+push @command, $escaped->filename;
+open my $INFILE, "-|", @command or die "Unable to start cpp: $!";
+my $ofile_fh = File::Temp->new(DIR => dirname($file_out));
 
 while (my $line = <$INFILE>) {
     $line =~ s/_&qt&_/'/g;
     $line =~ s/_&pdpd&_/##/g;
     $line =~ s/_&pd&_/#/g;
     $line =~ s(_&slsl&_)(//)g;
-    print $ofile_fh $line;
+    print $ofile_fh $line or die "Unable to write $file_out: $!";
 }
-close $ofile_fh;
+close $INFILE or die "cpp failed for $file_in (status $?)\n";
+my $output_mode = 0666 & ~umask();
+chmod $output_mode, $ofile_fh->filename or die "Unable to set permissions on $file_out: $!";
+close $ofile_fh or die "Unable to close $file_out: $!";
+rename $ofile_fh->filename, $file_out or die "Unable to publish $file_out: $!";
 
 print STDERR "$file_out successfully written\n" if ($verbose) ;
 

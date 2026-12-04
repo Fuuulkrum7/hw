@@ -8,6 +8,8 @@
 
 // File Name: NV_NVDLA_CDP_DP_bufferin_tp1.v
 
+// Match the low-throughput instance selection in NV_NVDLA_CDP_dp.v.
+#if (NVDLA_CDP_THROUGHPUT < 4)
 #include "NV_NVDLA_CDP_define.h"
 
 `include "simulate_x_tick.vh"
@@ -1062,4 +1064,5 @@ assign buf_dat_rdy = buffer_ready;
 
 endmodule // NV_NVDLA_CDP_DP_bufferin
 
+#endif
 

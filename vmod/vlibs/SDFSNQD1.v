@@ -25,6 +25,7 @@ input	 SDN ;
 output	 Q ;
 
 reg Q;
+wire sel;
 assign sel = SE ? SI : D;
 
 always @(posedge CP or negedge SDN)

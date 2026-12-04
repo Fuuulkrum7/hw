@@ -8,6 +8,21 @@
 > this distribution for more information.
 
 
+## Yosys with read_slang
+
+After generating `nv_small` RTL with `tmake -build vmod -projects nv_small`,
+run from the repository root with Yosys and its slang plugin installed:
+
+```bash
+tools/bin/rtl_filelist nv_small > outdir/nv_small/rtl.f
+yosys -m slang -p 'read_slang --top NV_nvdla -f outdir/nv_small/rtl.f'
+```
+
+The filelist reads generated RTL, including CFGROM and the selected CDP buffer,
+with synthesis RAM wrappers and behavioral RAM models. FPGA wrappers define
+overlapping modules and must be used separately. If generated output was copied
+from an older checkout, regenerate it with `tmake` using `-opt_m=-B` first.
+
 ## Running Non-physical synthesis (Wireload Models)
 ---
 You can run:

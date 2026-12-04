@@ -35,11 +35,30 @@ release.  In this repository, you will find:
   * tools -- tools used for building the RTL and running simulation/synthesis/etc.
   * spec -- RTL configuration option settings.
 
-## Building the NVDLA Hardware
+## Generating nv_small RTL on Debian
 
-See the [integrator's manual](http://nvdla.org/integration_guide.html) for more information on 
-the setup and other build commands and options.  The basic build command to compile the design
-and run a short sanity simulation is:
+Use the existing NVDLA generators (`tmake`, `defgen`, `vcp`, `eperl`, and the
+bundled `spec/manual/Ordt.jar`). If their dependencies are not installed:
 
-    bin/tmake
+```bash
+sudo apt install --no-install-recommends make cpp perl python3 default-jre-headless \
+  libyaml-perl libcapture-tiny-perl libxml-simple-perl
+```
 
+From the repository root, configure a fresh checkout once, then generate RTL:
+
+```bash
+make USE_VM_ENV=1 VM_CPP=cpp VM_PYTHON=python3 VM_USE_DESIGNWARE=0
+./tools/bin/tmake -build vmod -projects nv_small
+```
+
+If `tree.make` is already configured, skip `make`; use `CPP := cpp`,
+`PERL := perl`, `JAVA := java`, `PYTHON := python3`, and `USE_DESIGNWARE := 0`.
+The RTL, including CFGROM, is generated under `outdir/nv_small/vmod/`;
+the top module is `NV_nvdla`. No additional packages are needed for an
+already working RTL generation environment. For simulation and synthesis, see the
+[integrator's manual](http://nvdla.org/integration_guide.html).
+
+For output copied from another checkout, append `-opt_m=-B` to the `tmake`
+command to force regeneration. Read only the generated RTL; see
+[Yosys with read_slang](syn/README.md#yosys-with-read_slang).

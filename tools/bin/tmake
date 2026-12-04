@@ -109,29 +109,38 @@ unless (-e $outdir) {
 }
 
 
+my %children;
 foreach my $project (@projects) {
     my $alog = "$outdir/$project".".log";
     if ($parallel) {
         my $pid = fork();
+        die "Unable to fork build for $project: $!\n" unless defined $pid;
         unless ($pid) {
             open ALOG, ">", $alog;
             build($project);
             close ALOG;
             exit 0;
         }
+        $children{$pid} = $project;
     } else {
         open ALOG, ">", $alog;
         build($project);
         close ALOG;
     }
 }
+my $failed = 0;
 if ($parallel) {
-    while (wait() != -1 ) {sleep 1;}
+    while ((my $pid = wait()) != -1) {
+        if ($?) {
+            warn "[TMAKE]: build failed for $children{$pid} (status $?)\n";
+            $failed = 1;
+        }
+    }
 }
 
-print "[TMAKE]: DONE\n";
+print $failed ? "[TMAKE]: FAILED\n" : "[TMAKE]: DONE\n";
 
-exit (0);
+exit ($failed ? 1 : 0);
 
 #=============================
 ## SUB
@@ -228,7 +237,10 @@ sub run_cmd {
             $cmd .= $tree->{$only}{command};
             $cmd =~ s/<project>/$project/;
         } else {
-            $cmd .= "$MAKE PROJECT=$project $opt_m";
+            # Use the same output root for make products and tmake logs.
+            my $make_outdir = "OUTDIR=$outdir";
+            $make_outdir =~ s/'/'"'"'/g;
+            $cmd .= "$MAKE PROJECT=$project '$make_outdir' $opt_m";
         }
 
         my $desc =  $tree->{$only}{desc} || "";
@@ -281,6 +293,8 @@ Optional:
                     for exmaple: -only vmod_nvdla_top
 
   -verbose        : also print the log in screen 
+
+  -outdir         : output directory relative to the repository root (default: outdir)
 
 END
 }

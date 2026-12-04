@@ -3164,3 +3164,4 @@ endmodule // vmw_NV_NVDLA_SDP_WDMA_CMD_dfifo_flopram_rwsa_4x44
 
 `endif // EMU
 
+#endif // NVDLA_MEMORY_ATOMIC_SIZE / NVDLA_MEM_ADDRESS_WIDTH
